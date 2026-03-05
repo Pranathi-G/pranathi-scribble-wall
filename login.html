@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Pranathi Login 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+background-image:url("background.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+font-family:'Quicksand',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.92);
+padding:40px 30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+max-width:380px;
+width:100%;
+text-align:center;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+h2{
+font-family:'Pacifico';
+color:#FF8FAB;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #FFC6D3;
+font-family:'Quicksand';
+font-size:15px;
+}
+
+button{
+margin-top:20px;
+padding:14px;
+width:100%;
+background:#FF8FAB;
+color:white;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+}
+
+.cherry{
+position:fixed;
+bottom:-10px;
+font-size:22px;
+animation:floatUp 6s linear infinite;
+opacity:0.9;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Admin Login 🌸</h2>
+
+<input id="username" type="text" placeholder="Username">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<script>
+
+function login(){
+
+const user=document.getElementById("username").value;
+const pass=document.getElementById("password").value;
+
+if(user==="pranathi" && pass==="memory123"){
+
+window.location.href="admin.html";
+
+}else{
+
+alert("Wrong login details");
+
+}
+
+}
+
+
+
+function createCherry(){
+
+const cherry=document.createElement("div");
+
+cherry.className="cherry";
+
+cherry.innerHTML="🍒";
+
+cherry.style.left=Math.random()*100+"vw";
+
+cherry.style.fontSize=(18+Math.random()*12)+"px";
+
+document.body.appendChild(cherry);
+
+setTimeout(()=>{
+cherry.remove();
+},6000);
+
+}
+
+setInterval(createCherry,900);
+
+
+
+</script>
+
+</body>
+
+</html>

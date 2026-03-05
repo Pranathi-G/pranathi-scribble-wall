@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html>
+
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leave a note for Pranathi 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background-image:url("background.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+font-family:'Quicksand',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+padding:20px;
+animation:gentleBlink 6s infinite;
+
+font-family:'Quicksand',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+
+
+}
+@keyframes gentleBlink{
+0%{opacity:1;}
+50%{opacity:0.96;}
+100%{opacity:1;}
+
+}
+
+.card{
+background:rgba(255,255,255,0.92);
+backdrop-filter:blur(4px);
+padding:30px 22px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+max-width:720px;
+width:100%;
+text-align:center;
+}
+
+h2{
+font-family:'Pacifico',cursive;
+color:#FF8FAB;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #FFC6D3;
+font-family:'Quicksand';
+font-size:14px;
+}
+
+textarea{
+width:100%;
+padding:12px;
+margin-top:12px;
+border-radius:12px;
+border:1px solid #FFC6D3;
+font-family:'Quicksand';
+min-height:300px;
+resize:none;
+font-size:15px;
+}
+
+button{
+margin-top:18px;
+padding:14px;
+width:100%;
+background:#fa6987;
+color:white;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#FF6F91;
+}
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+.sparkle{
+position:fixed;
+pointer-events:none;
+font-size:14px;
+animation:sparkleFloat 8s linear infinite;
+opacity:0.8;
+}
+
+*{
+box-sizing:border-box;
+}
+
+</style>
+
+
+
+</head>
+
+<script>
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="🍒";
+heart.style.color="#fa6987";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*16)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,800);
+
+
+</script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC9Ohf2eXAL5e4gMOdCVmfhGz6TMCzB7jk",
+  authDomain: "pranathi-scribble-wall.firebaseapp.com",
+  projectId: "pranathi-scribble-wall",
+  storageBucket: "pranathi-scribble-wall.firebasestorage.app",
+  messagingSenderId: "386136209860",
+  appId: "1:386136209860:web:57cfab54212b98c8528c91",
+  measurementId: "G-0EVJFC10DG"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+import { collection, addDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+const button = document.getElementById("sendNote");
+
+button.addEventListener("click", async () => {
+
+const name = document.getElementById("name").value;
+const note = document.getElementById("note").value;
+
+if(name === "" || note === ""){
+alert("Please write your name and note 💌");
+return;
+}
+
+try{
+
+await addDoc(collection(db,"notes"),{
+name:name,
+note:note,
+time:Date.now()
+});
+const sound=document.getElementById("sendSound");
+sound.pause();
+sound.currentTime=0;
+sound.play();
+alert("Your note was sent 💕");
+
+document.getElementById("name").value="";
+document.getElementById("note").value="";
+
+}catch(error){
+
+console.error(error);
+alert("Something went wrong");
+
+}
+
+});
+
+
+</script>
+
+<audio id="sendSound" src="send.mp3" preload="auto"></audio>
+
+<script>
+window.onload = function(){
+document.getElementById("openSound").play();
+}
+</script>
+
+<body>
+
+<div class="card">
+
+<h2>Leave a note for Pranathi 💌</h2>
+
+<input id="name" type="text" placeholder="Your Name 🌸">
+
+<textarea id="note" rows="5" placeholder="Write something here..."></textarea>
+
+<button id="sendNote">Send</button>
+
+</div>
+<audio id="sendSound" src="send.mp3"></audio>
+</body>
+
+</html>
